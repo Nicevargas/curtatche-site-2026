@@ -253,24 +253,6 @@ export const projetos: Projeto[] = [
     tools: ["React", "Tailwind CSS", "Framer Motion", "Video API"],
     mockupType: "laptop",
   },
-  {
-    id: "nalini-lotus",
-    title: "NalineLotus",
-    subtitle: "Site Institucional Básico",
-    category: "Institucional",
-    description:
-      "Showcase web essencial focado em velocidade extrema e carregamento leve, apresentando uma estrutura limpa, informativa e perfeitamente equilibrada.",
-    imagem: { src: "/portfolio/naline.webp", largura: 1280, altura: 7440 },
-    directLink: "https://nalinilotus.lovable.app/",
-    features: [
-      "Design minimalista com alta velocidade",
-      "Otimização impecável para buscadores (SEO)",
-      "Seções de contato e conversão bem integradas",
-      "Visualização responsiva excelente em smartphones",
-    ],
-    tools: ["React", "Motion/react", "Tailwind CSS", "SEO Meta"],
-    mockupType: "phone",
-  },
 ];
 
 export const categorias: Categoria[] = [
