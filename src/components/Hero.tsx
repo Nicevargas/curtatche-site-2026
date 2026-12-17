@@ -142,7 +142,9 @@ export default function Hero({
               <div className="absolute bottom-4 inset-x-4 bg-black/80 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 border border-white/10 flex items-center justify-between gap-2 z-20">
                 <div className="min-w-0 flex-1">
                   <span className="text-[8px] font-mono uppercase tracking-widest text-brand-blue font-bold block mb-0.5">
-                    {projeto.category}
+                    {projeto.emDesenvolvimento
+                      ? "Em desenvolvimento"
+                      : projeto.category}
                   </span>
                   <h2 className="text-xs font-display font-medium text-white truncate">
                     {projeto.title}
@@ -150,9 +152,13 @@ export default function Hero({
                 </div>
                 <a
                   href={projeto.directLink}
-                  target="_blank"
+                  target={projeto.privado ? undefined : "_blank"}
                   rel="noopener noreferrer"
-                  aria-label={`Abrir o projeto ${projeto.title} em nova aba`}
+                  aria-label={
+                    projeto.privado
+                      ? `Pedir demonstração do ${projeto.title}`
+                      : `Abrir o projeto ${projeto.title} em nova aba`
+                  }
                   className="shrink-0 p-2 bg-white/10 hover:bg-brand-blue hover:text-black text-white rounded-xl transition-all cursor-pointer flex items-center justify-center"
                 >
                   <ArrowUpRight size={13} />
