@@ -24,12 +24,143 @@ export interface Projeto {
    */
   imagemMobile?: Imagem;
   directLink: string;
+  /** Sistema de uso restrito: o card leva ao formulário de contato, sem link externo. */
+  privado?: boolean;
+  /** Mostra o selo "Em desenvolvimento" no card e no carrossel do topo. */
+  emDesenvolvimento?: boolean;
   features: string[];
   tools: string[];
   mockupType: TipoMockup;
 }
 
 export const projetos: Projeto[] = [
+  {
+    id: "central-da-estetica",
+    title: "Central da Estética",
+    subtitle: "Presença digital completa para clínica",
+    category: "Institucional",
+    description:
+      "Toda a estrutura digital de uma clínica em São Paulo: site, blog, painel de gestão e Instagram.",
+    imagem: { src: "/portfolio/central.webp", largura: 1280, altura: 1200 },
+    imagemMobile: {
+      src: "/portfolio/central_cel.webp",
+      largura: 365,
+      altura: 1310,
+    },
+    directLink: "https://www.centraldaestetica.com.br/",
+    features: [
+      "Site com agendamento pelo WhatsApp e ofertas do mês",
+      "Blog, Instagram e painel de gestão integrados à operação",
+    ],
+    tools: ["Site", "Blog e SEO", "Instagram"],
+    mockupType: "laptop",
+  },
+  {
+    id: "aquagenda",
+    title: "Aquagenda",
+    subtitle: "Sistema para quem dá aula",
+    category: "SaaS / Plataforma",
+    description:
+      "Agenda, vagas, lembretes, cobrança e site num lugar só, para professores de natação, personal trainers, estúdios e academias.",
+    imagem: { src: "/portfolio/aquagenda.webp", largura: 1280, altura: 1600 },
+    imagemMobile: {
+      src: "/portfolio/aquagenda_cel.webp",
+      largura: 365,
+      altura: 1310,
+    },
+    directLink: "https://aquagenda.plataformaeducar.net/",
+    features: [
+      "O aluno marca a aula sozinho, pelo celular",
+      "Cobrança por Pix, cartão ou boleto",
+    ],
+    tools: ["Agenda", "Cobrança", "Site do professor"],
+    mockupType: "desktop",
+  },
+  {
+    id: "natacao-criativa-treinos",
+    title: "Natação Criativa Treinos",
+    subtitle: "Aplicativo publicado na Play Store",
+    category: "Aplicativo Web",
+    description:
+      "Aplicativo que entrega um treino de natação novo por dia, no nível de cada aluno, em piscina ou águas abertas.",
+    imagem: { src: "/portfolio/treinos.webp", largura: 1280, altura: 1000 },
+    imagemMobile: {
+      src: "/portfolio/treinos_cel.webp",
+      largura: 365,
+      altura: 790,
+    },
+    directLink:
+      "https://play.google.com/store/apps/details?id=com.natacaocriativa.treinos",
+    features: [
+      "Publicado na Google Play",
+      "Plano de treino montado por semana",
+    ],
+    tools: ["App Android", "Google Play"],
+    mockupType: "phone",
+  },
+  {
+    id: "creathub",
+    title: "CreatHub",
+    subtitle: "Editor de vídeo com IA",
+    category: "SaaS / Plataforma",
+    description:
+      "Estúdio de edição para Reels, TikTok e Shorts: a IA divide a fala em cenas, coloca imagens de apoio e gera as legendas.",
+    imagem: { src: "/portfolio/creathub.webp", largura: 1280, altura: 800 },
+    imagemMobile: {
+      src: "/portfolio/creathub_cel.webp",
+      largura: 365,
+      altura: 790,
+    },
+    directLink: "https://creathub.curtatche.com.br/",
+    features: [
+      "Cortes em cenas e imagens de apoio com IA",
+      "Legendas dinâmicas e exportação em 9:16",
+    ],
+    tools: ["Vídeo", "IA", "Legendas"],
+    mockupType: "desktop",
+  },
+  {
+    id: "natacao-criativa",
+    title: "Natação Criativa",
+    subtitle: "Site de cursos, loja e conteúdo",
+    category: "Institucional",
+    description:
+      "Site de uma marca de formação em natação, com cursos, loja, certificados, blog e área de treinos.",
+    imagem: { src: "/portfolio/natacao.webp", largura: 1280, altura: 1300 },
+    imagemMobile: {
+      src: "/portfolio/natacao_cel.webp",
+      largura: 365,
+      altura: 1029,
+    },
+    directLink: "https://site-natacao-criativa.vercel.app/",
+    emDesenvolvimento: true,
+    features: ["Inscrição em cursos e loja virtual", "Certificados e blog"],
+    tools: ["Site", "Loja", "Blog"],
+    mockupType: "laptop",
+  },
+  {
+    id: "gestao-advogados",
+    title: "LexGestão",
+    subtitle: "Sistema de gestão para advogados",
+    category: "SaaS / Plataforma",
+    description:
+      "Sistema para escritórios de advocacia controlarem prazos, publicações e pastas num lugar só.",
+    imagem: { src: "/portfolio/advogados.webp", largura: 1280, altura: 900 },
+    imagemMobile: {
+      src: "/portfolio/advogados_cel.webp",
+      largura: 365,
+      altura: 790,
+    },
+    directLink: "#contato",
+    privado: true,
+    emDesenvolvimento: true,
+    features: [
+      "Controle de prazos, publicações e pastas",
+      "Acesso individual e registro conforme a LGPD",
+    ],
+    tools: ["Prazos", "Publicações", "LGPD"],
+    mockupType: "desktop",
+  },
   {
     id: "fecha-bene",
     title: "FechaBene",

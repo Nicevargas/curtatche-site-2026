@@ -120,7 +120,7 @@ export default function Projetos() {
 
                   <a
                     href={p.directLink}
-                    target="_blank"
+                    target={p.privado ? undefined : "_blank"}
                     rel="noopener noreferrer"
                     className="relative aspect-[16/10] overflow-hidden bg-black/90 border-b border-white/5 flex items-start justify-center cursor-pointer group"
                   >
@@ -135,10 +135,10 @@ export default function Projetos() {
                     />
                     <div className="absolute inset-0 bg-neutral-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center backdrop-blur-[2px] gap-3">
                       <span className="px-5 py-2.5 bg-white text-black text-xs font-bold font-mono tracking-widest uppercase rounded-lg shadow-2xl scale-95 group-hover:scale-100 transition-all duration-300">
-                        Acessar Projeto ↗
+                        {p.privado ? "Pedir demonstração" : "Acessar Projeto ↗"}
                       </span>
                       <p className="text-[10px] text-stone-300 font-mono">
-                        Abrir em nova aba
+                        {p.privado ? "Sistema de acesso restrito" : "Abrir em nova aba"}
                       </p>
                     </div>
                   </a>
@@ -149,6 +149,11 @@ export default function Projetos() {
                         <span className="text-[9px] font-mono uppercase tracking-wider text-brand-blue font-semibold bg-brand-blue/10 px-2 py-0.5 rounded border border-brand-blue/20">
                           {p.category}
                         </span>
+                        {p.emDesenvolvimento && (
+                          <span className="text-[9px] font-mono uppercase tracking-wider text-amber-300 font-semibold bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/30">
+                            Em desenvolvimento
+                          </span>
+                        )}
                         {p.tools.slice(0, 3).map((t) => (
                           <span
                             key={t}
@@ -190,11 +195,11 @@ export default function Projetos() {
                     <div className="pt-5 border-t border-white/5 mt-auto">
                       <a
                         href={p.directLink}
-                        target="_blank"
+                        target={p.privado ? undefined : "_blank"}
                         rel="noopener noreferrer"
                         className="w-full py-2.5 bg-gradient-to-r from-brand-blue/20 to-brand-purple/20 hover:from-brand-blue/30 hover:to-brand-purple/30 text-brand-blue hover:text-white border border-brand-blue/30 rounded-lg text-xs font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 hover:border-brand-blue/50"
                       >
-                        Acessar {p.title} ↗
+                        {p.privado ? "Pedir demonstração" : `Acessar ${p.title} ↗`}
                       </a>
                     </div>
                   </div>
