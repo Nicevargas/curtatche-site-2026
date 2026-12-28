@@ -3,6 +3,14 @@
   "framework": "vite",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "raio-x.curtatche.com.br" }],
+      "destination": "/raio-x",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
