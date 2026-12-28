@@ -45,7 +45,7 @@ export default function Hero({
           <span className="text-xs font-mono uppercase tracking-[0.25em] text-brand-blue font-bold block">
             Portfólio de Projetos
           </span>
-          <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-white leading-[1.1] tracking-tighter uppercase max-w-2xl">
+          <h1 className="font-display font-extrabold text-[clamp(1.75rem,8.5vw,2.25rem)] sm:text-5xl md:text-6xl text-white leading-[1.1] tracking-tighter uppercase max-w-2xl">
             Transformamos ideias em{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-purple">
               soluções digitais
@@ -76,7 +76,7 @@ export default function Hero({
           </div>
         </div>
 
-        <div className="lg:col-span-5 flex flex-row items-center justify-center gap-5 sm:gap-7 w-full">
+        <div className="lg:col-span-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-7 w-full">
           {/* Moldura de celular */}
           <div className="relative aspect-[9/16] w-[250px] sm:w-[290px] max-w-full bg-stone-950 border-[8px] border-stone-800 rounded-[2.6rem] shadow-[0_30px_70px_rgba(0,0,0,0.9)] overflow-hidden">
             <div
@@ -167,18 +167,22 @@ export default function Hero({
             </div>
           </div>
 
-          {/* Navegação vertical do carrossel */}
-          <div className="flex flex-col items-center gap-3 select-none py-4">
+          {/* Navegação do carrossel: linha abaixo do aparelho no celular, coluna ao lado a partir de sm */}
+          <div className="flex flex-row sm:flex-col items-center gap-3 select-none py-2 sm:py-4">
             <button
               type="button"
               onClick={onAnterior}
               aria-label="Projeto anterior"
               className="w-11 h-11 rounded-full border border-white/10 bg-white/5 text-white/50 hover:text-white hover:border-white/30 hover:bg-white/10 flex items-center justify-center transition-all cursor-pointer"
             >
-              <ChevronUp size={16} />
+              <ChevronUp size={16} className="-rotate-90 sm:rotate-0" />
             </button>
 
-            <div className="flex flex-col items-center gap-2 relative">
+            <span className="sm:hidden text-xs font-mono text-white/60 tabular-nums">
+              {indice + 1} / {projetos.length}
+            </span>
+
+            <div className="hidden sm:flex flex-col items-center gap-2 relative">
               {projetos.map((p, i) => {
                 const ativo = i === indice;
                 return (
@@ -216,7 +220,7 @@ export default function Hero({
               aria-label="Próximo projeto"
               className="w-11 h-11 rounded-full border border-white/10 bg-white/5 text-white/50 hover:text-white hover:border-white/30 hover:bg-white/10 flex items-center justify-center transition-all cursor-pointer"
             >
-              <ChevronDown size={16} />
+              <ChevronDown size={16} className="-rotate-90 sm:rotate-0" />
             </button>
 
             <button
@@ -227,7 +231,7 @@ export default function Hero({
                   ? "Pausar rotação automática"
                   : "Retomar rotação automática"
               }
-              className={`text-[8px] font-mono uppercase tracking-wider px-2 py-1.5 rounded border transition-all mt-2 cursor-pointer ${
+              className={`text-[8px] font-mono uppercase tracking-wider px-2 py-1.5 rounded border transition-all sm:mt-2 cursor-pointer ${
                 autoplay
                   ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                   : "bg-stone-500/10 text-stone-400 border-stone-500/20"

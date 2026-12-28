@@ -53,7 +53,7 @@ export default function Projetos() {
           <div
             role="group"
             aria-label="Filtrar projetos por categoria"
-            className="flex flex-wrap gap-1.5 bg-black/40 p-1.5 rounded-full border border-white/5 self-start md:self-auto"
+            className="flex flex-wrap gap-1.5 bg-black/40 p-1.5 rounded-2xl lg:rounded-full border border-white/5 self-start md:self-auto"
           >
             {FILTROS.map((f) => {
               const total =
@@ -167,7 +167,7 @@ export default function Projetos() {
                       <h3 className="font-display text-2xl font-bold text-white mb-2 uppercase tracking-wide group-hover:text-brand-blue transition-colors duration-300">
                         {p.title}
                       </h3>
-                      <p className="text-xs text-stone-400 leading-relaxed max-w-md h-12 overflow-hidden text-ellipsis mb-6">
+                      <p className="text-xs text-stone-400 leading-relaxed max-w-md sm:min-h-12 mb-6">
                         {p.description}
                       </p>
 
