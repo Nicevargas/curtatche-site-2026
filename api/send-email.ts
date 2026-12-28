@@ -43,16 +43,15 @@ function limpar(valor: unknown, max = 2000): string {
 
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export default async function handler(req: Request): Promise<Response> {
+// Exportação nomeada: é assim que a Vercel entrega um Request e usa o Response.
+// Com "export default", ela chama no formato (req, res) e a requisição trava.
+// Outros métodos (GET etc.) recebem 405 automaticamente.
+export async function POST(req: Request): Promise<Response> {
   const json = (corpo: unknown, status: number) =>
     new Response(JSON.stringify(corpo), {
       status,
       headers: { "Content-Type": "application/json" },
     });
-
-  if (req.method !== "POST") {
-    return json({ error: "Método não permitido." }, 405);
-  }
 
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "desconhecido";
@@ -65,7 +64,7 @@ export default async function handler(req: Request): Promise<Response> {
 
   let lead: Lead;
   try {
-    lead = (await req.json()) as Lead;
+    lead = ((await req.json()) ?? {}) as Lead;
   } catch {
     return json({ error: "Não foi possível ler os dados enviados." }, 400);
   }
